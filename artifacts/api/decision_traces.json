@@ -1,0 +1,132 @@
+[
+  {
+    "ts": 1776872149.3643763,
+    "session_id": "f981cb6f-6549-40d2-a62b-d4d45de9026a",
+    "host_id": "linh",
+    "event_type": "system",
+    "decision": {
+      "event": "session_start_contract"
+    },
+    "output_text": "session_start_contract",
+    "emotion": "neutral",
+    "event_payload": {
+      "message": "session_start_contract"
+    },
+    "policy_decision": {
+      "respond": false,
+      "emotion": "neutral",
+      "action": "idle",
+      "use_name": false,
+      "max_length": 40,
+      "priority_reason": "session_start"
+    },
+    "llm_text": "",
+    "final_action": "idle",
+    "appearance_version": 1,
+    "appearance_version_id": 1,
+    "source_marker": "published",
+    "published_at": "2026-04-22T15:31:03.130946+00:00",
+    "resolved_asset_summary": {
+      "avatar_pack": "idol_f1",
+      "face_asset_id": "face_oval_lightmedium_v1",
+      "hair_asset_id": "hair_longstraight_darkbrown_v1",
+      "outfit_asset_id": "outfit_pastel_dress_v3",
+      "body_asset_id": "body_slim_medium_v1",
+      "material_profile": "stylized_soft",
+      "texture_profile": "smooth"
+    },
+    "derived_from_archetype": null,
+    "readiness_summary": {
+      "publish_ready": true,
+      "blocking_error_codes": [],
+      "warning_codes": []
+    },
+    "verdict": "",
+    "fallback_reason": ""
+  },
+  {
+    "ts": 1776872150.4630067,
+    "session_id": "f981cb6f-6549-40d2-a62b-d4d45de9026a",
+    "host_id": "linh",
+    "event_type": "chat",
+    "decision": {
+      "priority": 3,
+      "priority_reason": "chat"
+    },
+    "output_text": "api_user ơi, mình nhận được: 'hello via api'.",
+    "emotion": "happy",
+    "event_payload": {
+      "user_name": "api_user",
+      "message": "hello via api",
+      "priority_reason": "chat"
+    },
+    "policy_decision": {
+      "respond": true,
+      "emotion": "happy",
+      "action": "talk",
+      "use_name": true,
+      "max_length": 140,
+      "priority_reason": "chat"
+    },
+    "llm_text": "api_user ơi, mình nhận được: 'hello via api'.",
+    "final_action": "talk",
+    "appearance_version": 1,
+    "appearance_version_id": 1,
+    "source_marker": "published",
+    "published_at": "2026-04-22T15:31:03.130946+00:00",
+    "resolved_asset_summary": {
+      "avatar_pack": "idol_f1",
+      "face_asset_id": "face_oval_lightmedium_v1",
+      "hair_asset_id": "hair_longstraight_darkbrown_v1",
+      "outfit_asset_id": "outfit_pastel_dress_v3",
+      "body_asset_id": "body_slim_medium_v1"
+    },
+    "derived_from_archetype": null,
+    "readiness_summary": {},
+    "verdict": "RESPONDED_CHAT",
+    "fallback_reason": ""
+  },
+  {
+    "ts": 1776872150.7356527,
+    "session_id": "f981cb6f-6549-40d2-a62b-d4d45de9026a",
+    "host_id": "linh",
+    "event_type": "gift",
+    "decision": {
+      "priority": 4,
+      "priority_reason": "gift"
+    },
+    "output_text": "api_user ơi, cảm ơn Rose nha!",
+    "emotion": "excited",
+    "event_payload": {
+      "user_name": "api_user",
+      "gift_type": "Rose",
+      "value": 50,
+      "priority_reason": "gift"
+    },
+    "policy_decision": {
+      "respond": true,
+      "emotion": "excited",
+      "action": "talk_emote",
+      "use_name": true,
+      "max_length": 140,
+      "priority_reason": "gift"
+    },
+    "llm_text": "api_user ơi, cảm ơn Rose nha!",
+    "final_action": "talk_emote",
+    "appearance_version": 1,
+    "appearance_version_id": 1,
+    "source_marker": "published",
+    "published_at": "2026-04-22T15:31:03.130946+00:00",
+    "resolved_asset_summary": {
+      "avatar_pack": "idol_f1",
+      "face_asset_id": "face_oval_lightmedium_v1",
+      "hair_asset_id": "hair_longstraight_darkbrown_v1",
+      "outfit_asset_id": "outfit_pastel_dress_v3",
+      "body_asset_id": "body_slim_medium_v1"
+    },
+    "derived_from_archetype": null,
+    "readiness_summary": {},
+    "verdict": "RESPONDED_GIFT",
+    "fallback_reason": ""
+  }
+]

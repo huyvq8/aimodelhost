@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+<head><meta charset='utf-8'><title>Admin Dashboard</title></head>
+<body>
+<h2>Admin Dashboard</h2>
+<button onclick='loadHosts()'>Refresh Hosts</button>
+<button onclick='loadArchetypes()'>List Archetypes</button>
+<pre id='hosts'></pre>
+<pre id='archetypes'></pre>
+
+<h3>Session Control</h3>
+<input id='hostId' placeholder='host id (linh/my)' />
+<button onclick='startSession()'>Start Live</button>
+<input id='sessionId' placeholder='session id' />
+<button onclick='stopSession()'>Stop Live</button>
+
+<h3>Send Test Event</h3>
+<input id='userName' placeholder='user_name' value='An' />
+<input id='message' placeholder='message' value='Xin chào!' />
+<button onclick='sendChat()'>Send Chat</button>
+<button onclick='sendGift()'>Send Gift</button>
+
+<h3>Runtime Trace Inspector</h3>
+<button onclick='refreshTraces()'>Refresh Decision Traces</button>
+<pre id='runtimeStatus'></pre>
+<pre id='traceSummary'></pre>
+<pre id='sessionStartSummary'></pre>
+
+<h3>Appearance CMS</h3>
+<input id='appearanceHostId' placeholder='host id for appearance' value='linh'/>
+<button onclick='loadAppearance()'>Load Appearance</button>
+<button onclick='previewAppearance()'>Preview</button>
+<button onclick='saveAppearance()'>Save Draft JSON</button>
+<button onclick='generateFromArchetype()'>Generate Draft</button>
+<button onclick='publishAppearance()'>Publish</button>
+<button onclick='loadHistory()'>History</button>
+<textarea id='appearanceEditor' rows='18' cols='120'></textarea>
+<pre id='appearancePreview'></pre>
+<pre id='appearanceHistory'></pre>
+
+<pre id='result'></pre>
+<script>
+async function loadHosts(){
+ const res=await fetch('/hosts');
+ hosts.textContent=JSON.stringify(await res.json(),null,2);
+}
+async function loadArchetypes(){
+ const res=await fetch('/archetypes');
+ archetypes.textContent=JSON.stringify(await res.json(),null,2);
+}
+async function startSession(){
+ const res=await fetch('/sessions/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({host_id:hostId.value})});
+ result.textContent=JSON.stringify(await res.json(),null,2);
+ sessionId.value=(JSON.parse(result.textContent).session_id||'');
+ await refreshTraces();
+}
+async function stopSession(){
+ const res=await fetch('/sessions/stop',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({session_id:sessionId.value})});
+ result.textContent=JSON.stringify(await res.json(),null,2);
+}
+async function sendChat(){
+ const body={session_id:sessionId.value,event:{type:'chat',priority:3,payload:{user_name:userName.value,message:message.value}}};
+ const res=await fetch('/events/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+ result.textContent=JSON.stringify(await res.json(),null,2);
+ await refreshTraces();
+}
+async function sendGift(){
+ const body={session_id:sessionId.value,event:{type:'gift',priority:5,payload:{user_name:userName.value,gift_type:'Rose',value:100,vip_gift:true}}};
+ const res=await fetch('/events/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+ result.textContent=JSON.stringify(await res.json(),null,2);
+ await refreshTraces();
+}
+async function refreshTraces(){
+ const [statusRes,traceRes]=await Promise.all([
+   fetch('/runtime/status'),
+   fetch('/runtime/decision-traces?limit=20')
+ ]);
+ const status=await statusRes.json();
+ const traces=await traceRes.json();
+ runtimeStatus.textContent=JSON.stringify(status,null,2);
+ const latest=traces[traces.length-1]||{};
+ traceSummary.textContent=JSON.stringify({
+   latest_policy_decision: latest.policy_decision,
+   latest_priority_reason: latest.policy_decision?.priority_reason,
+   latest_final_action: latest.final_action,
+   latest_trace_verdict: latest.verdict,
+   last_action_summary: `${latest.final_action||''} | ${latest.verdict||''}`,
+   current_appearance_version: latest.appearance_version,
+   current_source_marker: latest.source_marker,
+ },null,2);
+ const sessionStart=[...traces].reverse().find(t=>t.output_text==='session_start_contract')||{};
+ sessionStartSummary.textContent=JSON.stringify({session_start_contract:sessionStart.readiness_summary, appearance_version:sessionStart.appearance_version, source_marker:sessionStart.source_marker},null,2);
+}
+async function loadAppearance(){
+ const res=await fetch(`/hosts/${appearanceHostId.value}/appearance`);
+ appearanceEditor.value=JSON.stringify({appearance_profile:await res.json(),changed_by:'admin'},null,2);
+}
+async function previewAppearance(){
+ const res=await fetch(`/hosts/${appearanceHostId.value}/appearance/preview`);
+ appearancePreview.textContent=JSON.stringify(await res.json(),null,2);
+}
+async function saveAppearance(){
+ const payload=JSON.parse(appearanceEditor.value);
+ const res=await fetch(`/hosts/${appearanceHostId.value}/appearance`,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+ result.textContent=JSON.stringify(await res.json(),null,2);
+}
+async function generateFromArchetype(){
+ const payload={archetype_id:'asian_female',optional_biases:{},changed_by:'admin'};
+ const res=await fetch(`/hosts/${appearanceHostId.value}/appearance/generate-from-archetype`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+ result.textContent=JSON.stringify(await res.json(),null,2);
+}
+async function publishAppearance(){
+ const res=await fetch(`/hosts/${appearanceHostId.value}/appearance/publish`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({changed_by:'admin'})});
+ result.textContent=JSON.stringify(await res.json(),null,2);
+}
+async function loadHistory(){
+ const res=await fetch(`/hosts/${appearanceHostId.value}/appearance/history`);
+ appearanceHistory.textContent=JSON.stringify(await res.json(),null,2);
+}
+loadHosts();
+refreshTraces();
+</script>
+</body></html>

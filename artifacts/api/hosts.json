@@ -1,0 +1,160 @@
+[
+  {
+    "id": "linh",
+    "name": "Linh",
+    "appearance_profile": {
+      "identity": {
+        "display_name": "Linh",
+        "slug": "linh"
+      },
+      "appearance": {
+        "eye_color": "brown",
+        "hair_color": "dark_brown",
+        "skin_tone": "light_medium",
+        "hair_style": "long_wavy",
+        "face_shape": "oval",
+        "nose_shape": "straight",
+        "lip_style": "natural",
+        "eyebrow_style": "natural_arch",
+        "body_shape": "slim",
+        "height_preset": "medium",
+        "style_archetype": "cute",
+        "outfit_default": "pastel_dress",
+        "accessory_set": [
+          "necklace"
+        ]
+      },
+      "rendering": {
+        "avatar_pack": "idol_f1",
+        "face_asset_id": "face_oval_lightmedium_v1",
+        "hair_asset_id": "hair_longstraight_darkbrown_v1",
+        "outfit_asset_id": "outfit_pastel_dress_v3",
+        "body_asset_id": "body_slim_medium_v1",
+        "material_profile": "stylized_soft",
+        "texture_profile": "smooth"
+      },
+      "constraints": {
+        "allowed_hair_styles": [
+          "long_straight",
+          "long_wavy",
+          "ponytail"
+        ],
+        "allowed_outfits": [
+          "pastel_dress",
+          "casual_knit"
+        ],
+        "allowed_body_shapes": [
+          "slim",
+          "average",
+          "athletic"
+        ],
+        "allowed_skin_tones": [
+          "light",
+          "light_medium",
+          "medium"
+        ]
+      },
+      "status": "published",
+      "version": 1,
+      "version_id": 1,
+      "derived_from_archetype": null,
+      "published_at": "2026-04-22T15:31:03.130946+00:00",
+      "last_validated_at": "2026-04-22T15:31:03.130801+00:00"
+    },
+    "voice_id": "vi_female_01",
+    "persona": {
+      "style": "bubbly",
+      "tone": "playful",
+      "topics": [
+        "music",
+        "chat"
+      ]
+    },
+    "behavior": {
+      "energy": "high",
+      "response_speed": "fast",
+      "reaction_intensity": "high"
+    },
+    "schedule": "always",
+    "status": "idle"
+  },
+  {
+    "id": "my",
+    "name": "My",
+    "appearance_profile": {
+      "identity": {
+        "display_name": "My",
+        "slug": "my"
+      },
+      "appearance": {
+        "eye_color": "brown",
+        "hair_color": "dark_brown",
+        "skin_tone": "medium",
+        "hair_style": "shoulder_length",
+        "face_shape": "oval",
+        "nose_shape": "straight",
+        "lip_style": "natural",
+        "eyebrow_style": "natural_arch",
+        "body_shape": "average",
+        "height_preset": "medium",
+        "style_archetype": "elegant",
+        "outfit_default": "chic_blazer",
+        "accessory_set": [
+          "necklace"
+        ]
+      },
+      "rendering": {
+        "avatar_pack": "idol_f2",
+        "face_asset_id": "face_oval_lightmedium_v1",
+        "hair_asset_id": "hair_longstraight_darkbrown_v1",
+        "outfit_asset_id": "outfit_chic_blazer_v2",
+        "body_asset_id": "body_average_tall_v1",
+        "material_profile": "stylized_soft",
+        "texture_profile": "smooth"
+      },
+      "constraints": {
+        "allowed_hair_styles": [
+          "long_straight",
+          "long_wavy",
+          "ponytail"
+        ],
+        "allowed_outfits": [
+          "pastel_dress",
+          "casual_knit"
+        ],
+        "allowed_body_shapes": [
+          "slim",
+          "average",
+          "athletic"
+        ],
+        "allowed_skin_tones": [
+          "light",
+          "light_medium",
+          "medium"
+        ]
+      },
+      "status": "published",
+      "version": 1,
+      "version_id": 2,
+      "derived_from_archetype": null,
+      "published_at": "2026-04-22T15:31:03.131308+00:00",
+      "last_validated_at": "2026-04-22T15:31:03.131223+00:00"
+    },
+    "voice_id": "vi_female_02",
+    "persona": {
+      "style": "calm",
+      "tone": "soft",
+      "topics": [
+        "daily",
+        "lifestyle"
+      ]
+    },
+    "behavior": {
+      "energy": "low",
+      "response_speed": "normal",
+      "reaction_intensity": "low"
+    },
+    "schedule": "always",
+    "status": "idle"
+  }
+]

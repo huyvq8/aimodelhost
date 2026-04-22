@@ -1,0 +1,65 @@
+{
+  "session_id": "33809ad2-fd81-44da-b40d-d41cfbdfba22",
+  "session_start_contract": {
+    "event": "system",
+    "decision": {
+      "event": "session_start_contract"
+    },
+    "llm_text": "",
+    "final_action": "idle",
+    "verdict": "",
+    "output_text": "session_start_contract"
+  },
+  "runtime_status": {
+    "session_active": false,
+    "current_host": null,
+    "last_event_time": 1776872189.4033186,
+    "last_action_type": "idle",
+    "event_queue_size": 0
+  },
+  "decision_traces": [
+    {
+      "event": "system",
+      "decision": {
+        "event": "session_start_contract"
+      },
+      "llm_text": "",
+      "final_action": "idle",
+      "verdict": "",
+      "output_text": "session_start_contract"
+    },
+    {
+      "event": "gift",
+      "decision": {
+        "priority": 4,
+        "priority_reason": "gift"
+      },
+      "llm_text": "bob ơi, cảm ơn rose nha!",
+      "final_action": "talk_emote",
+      "verdict": "RESPONDED_GIFT",
+      "output_text": "bob ơi, cảm ơn rose nha!"
+    },
+    {
+      "event": "chat",
+      "decision": {
+        "priority": 3,
+        "priority_reason": "chat"
+      },
+      "llm_text": "alice ơi, mình nhận được: 'hello host'.",
+      "final_action": "talk",
+      "verdict": "RESPONDED_CHAT",
+      "output_text": "alice ơi, mình nhận được: 'hello host'."
+    },
+    {
+      "event": "system",
+      "decision": {
+        "priority": 1,
+        "priority_reason": "idle_generated"
+      },
+      "llm_text": "",
+      "final_action": "idle",
+      "verdict": "IDLE_TRIGGERED",
+      "output_text": "skip_by_policy"
+    }
+  ]
+}
