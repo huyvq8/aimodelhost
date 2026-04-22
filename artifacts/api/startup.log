@@ -1,0 +1,4 @@
+boot_command: python -m app.main
+db_exists: True
+seeded_hosts: linh,my
+host_count: 2

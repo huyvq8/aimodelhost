@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset='utf-8'><title>Live Demo</title></head>
+<body>
+<h2>Live Demo Page</h2>
+<div style='width:360px;height:220px;border:1px solid #999;display:flex;align-items:center;justify-content:center;'>
+  <span id='avatar'>Avatar Stream Placeholder</span>
+</div>
+<h3>Chat feed (logs)</h3>
+<pre id='feed'></pre>
+<input id='sessionId' placeholder='session id'/>
+<input id='userName' value='Viewer1' />
+<input id='chat' value='Hello host!' />
+<button onclick='sendChat()'>Send Chat</button>
+<button onclick='sendGift()'>Send Gift</button>
+<script>
+async function refresh(){
+ const res=await fetch('/logs?limit=20'); const data=await res.json();
+ document.getElementById('feed').textContent=JSON.stringify(data,null,2);
+}
+async function sendChat(){
+ const body={session_id:sessionId.value,event:{type:'chat',priority:3,payload:{user_name:userName.value,message:chat.value}}};
+ await fetch('/events/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+ refresh();
+}
+async function sendGift(){
+ const body={session_id:sessionId.value,event:{type:'gift',priority:5,payload:{user_name:userName.value,gift_type:'Heart',value:200}}};
+ await fetch('/events/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+ refresh();
+}
+setInterval(refresh,2000);refresh();
+</script>
+</body></html>
